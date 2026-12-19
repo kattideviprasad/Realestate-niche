@@ -3,7 +3,7 @@
 ## READ ME FIRST
 
 ### 1. What's done
-All rounds 0–5 are built, tested on desktop 1440×900 and phone 390×844, committed locally, and **live**:
+All rounds 0–5 are built, tested on desktop 1440×900 and phone 390×844, pushed to GitHub, and **live**:
 
 **https://aranya-estates-alpha.vercel.app**
 
@@ -19,7 +19,7 @@ Key numbers (live): LCP on slow 4G **1.06 s desktop / 1.03 s phone**; hero scrub
 
 ### 3. Open issues / what you need to do
 1. **Real night image.** Golden Hour uses a sharp-made stand-in (`public/img/aerial-night-standin.webp`). Generate `17-aerial-community-night.png` with the Nano Banana prompt in `04-image-map.md`, save it in the niche folder, then in `site/`: `node scripts/night-standin.mjs --from ../17-aerial-community-night.png` → rebuild/redeploy. One file changes; no code. Check its hill line sits on the same pixels as image 12.
-2. **Push to GitHub.** The repo `kattideviprasad/Real-estate-niche` wasn't found (not created yet, or git not signed in; `gh` isn't logged in). Create it empty on GitHub, then in `site/`: `git push -u origin main`. (If asked to sign in: `gh auth login` first.) Optional: connect the repo in Vercel → project `aranya-estates` → Settings → Git, so pushes auto-deploy.
+2. **GitHub:** pushed to https://github.com/kattideviprasad/Realestate-niche (Dec 19; the repo name in the prompt, `Real-estate-niche`, never existed). Optional: connect it in Vercel → project `aranya-estates` → Settings → Git, so pushes auto-deploy.
 3. **PageSpeed** on the live link (mobile + desktop): https://pagespeed.web.dev/analysis?url=https%3A%2F%2Faranya-estates-alpha.vercel.app — targets mobile ≥ 85, desktop ≥ 95. Likely first fixes if short: lighter first-frame batch on mobile, fewer font files preloaded.
 4. **Stone House full source** was never pasted, so the port is from `stone-house-NOTES.md` only. Not blocking. If you still have access, paste it into `references/21st/stone-house-scroll-hero.tsx` for a later polish pass (ambient sound, CTA ring).
 5. Nice-to-have: a custom domain in Vercel; the ambient sound bonus for the YouTube demo (not in v1).
