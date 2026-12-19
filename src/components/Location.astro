@@ -1,0 +1,115 @@
+---
+// Location — a minimal line map of west Hyderabad (schematic, not to scale) with an Aceternity-style 3D pin
+// on Aranya. Drive times are invented and labelled as such.
+import { img } from "../data/images";
+const top = img("aerial-topdown");
+const PLACES = [
+  { name: "Financial District", min: 15, x: 505, y: 300 },
+  { name: "Gachibowli", min: 20, x: 590, y: 238 },
+  { name: "HITEC City", min: 25, x: 640, y: 160 },
+  { name: "Golconda Fort", min: 30, x: 760, y: 318 },
+  { name: "Rajiv Gandhi International Airport", min: 40, x: 760, y: 640, short: "Airport" },
+];
+const A = { x: 258, y: 300 };
+---
+<section id="location" class="loc" aria-labelledby="loc-h">
+  <div class="loc-bg" aria-hidden="true" style={`background-image:url(${top.m.src})`}></div>
+  <div class="wrap loc-grid">
+    <div class="loc-text">
+      <h2 id="loc-h" class="hl sec-h"><i>On the lake,</i><span class="cap">near the city</span></h2>
+      <p class="sec-lede">Aranya sits on the north shore of Osman Sagar, off the Outer Ring Road, fifteen minutes from the Financial District.</p>
+      <ol class="loc-list">
+        {PLACES.map((p) => (
+          <li><span class="loc-name">{p.name}</span><span class="loc-min">{p.min}<small> min</small></span></li>
+        ))}
+      </ol>
+      <p class="loc-note"><span class="demo">demo</span> Drive times are approximate and invented for this demo, off-peak by car.</p>
+    </div>
+
+    <figure class="loc-map" aria-label="Schematic map of west Hyderabad with Aranya Estates on the north shore of Osman Sagar">
+      <svg viewBox="0 0 1000 720" role="img" aria-hidden="true">
+        <defs>
+          <pattern id="loc-water" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+            <line x1="0" y1="0" x2="0" y2="7" stroke="var(--brass)" stroke-width=".8" opacity=".55" />
+          </pattern>
+        </defs>
+        <!-- Outer Ring Road -->
+        <ellipse cx="640" cy="380" rx="420" ry="318" fill="none" stroke="var(--stone-deep)" stroke-width="2.2" stroke-dasharray="1 0" opacity=".7" />
+        <text x="232" y="560" class="m-road" transform="rotate(-62 232 560)">Outer Ring Road</text>
+        <!-- lakes -->
+        <path d="M180 330c20-40 90-62 150-48 44 10 88 34 98 70 10 38-26 70-80 76-56 6-118-6-152-34-28-22-30-42-16-64z" fill="url(#loc-water)" stroke="var(--brass)" stroke-width="1.2" />
+        <text x="300" y="372" class="m-water">Osman Sagar</text>
+        <path d="M400 520c26-26 92-34 136-18 40 14 54 48 34 76-22 30-86 40-130 26-42-14-64-52-40-84z" fill="url(#loc-water)" stroke="var(--brass)" stroke-width="1.2" />
+        <text x="470" y="560" class="m-water">Himayat Sagar</text>
+        <!-- Musi river -->
+        <path d="M428 362c60 8 120-10 180 0s110 34 170 26 140-30 222-20" fill="none" stroke="var(--brass)" stroke-width="1.4" opacity=".8" />
+        <text x="842" y="372" class="m-water">Musi</text>
+        <!-- roads from Aranya -->
+        {PLACES.map((p) => (
+          <path d={`M${A.x} ${A.y} Q ${(A.x + p.x) / 2} ${Math.min(A.y, p.y) - 40} ${p.x} ${p.y}`} fill="none" stroke="var(--ink)" stroke-width="1" opacity=".5" />
+        ))}
+        {PLACES.map((p) => (
+          <g>
+            <circle cx={p.x} cy={p.y} r="4.5" fill="var(--ivory)" stroke="var(--ink)" stroke-width="1.4" />
+            <text x={p.x + 12} y={p.y + 4} class="m-place">{p.short ?? p.name}</text>
+            <text x={p.x + 12} y={p.y + 20} class="m-min">{p.min} min</text>
+          </g>
+        ))}
+        <circle cx={A.x} cy={A.y} r="6" fill="var(--teak)" />
+        <g transform="translate(940 60)" class="m-north"><path d="M0 -16 L7 6 L0 1 L-7 6Z" fill="var(--ink)" /><text x="0" y="24" text-anchor="middle">N</text></g>
+        <text x="40" y="700" class="m-note">Schematic, not to scale.</text>
+      </svg>
+      <div class="pin" style={`left:${(A.x / 1000) * 100}%;top:${(A.y / 720) * 100}%`} aria-hidden="true">
+        <div class="pin-card"><span class="pin-title">Aranya Estates</span><span class="pin-sub">Gandipet, north shore</span></div>
+        <div class="pin-stem"></div>
+        <div class="pin-base">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .loc { position: relative; background: var(--ivory); padding-block: clamp(96px, 16svh, 180px); overflow: hidden; isolation: isolate; }
+  .loc-bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; opacity: .07; filter: grayscale(.4); }
+  .loc-grid { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(32px, 5vw, 90px); align-items: center; }
+  .loc-text .sec-lede { margin-top: 28px; }
+  .loc-list { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--hair); }
+  .loc-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+  .loc-name { font-size: 16px; }
+  .loc-min { font-family: var(--font-serif); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .loc-min small { font-family: var(--font-sans); font-size: 13px; color: var(--stone-text); }
+  .loc-note { margin: 14px 0 0; font-size: 13px; color: var(--stone-text); }
+  .loc-map { position: relative; margin: 0; }
+  .loc-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .m-road { font: 500 12px var(--font-sans); fill: var(--stone-text); letter-spacing: .08em; }
+  .m-water { font: italic 300 18px var(--font-serif); fill: var(--brass); text-anchor: middle; }
+  .m-place { font: 500 14px var(--font-sans); fill: var(--ink); }
+  .m-min { font: 400 12px var(--font-sans); fill: var(--stone-text); }
+  .m-north text, .m-note { font: 400 12px var(--font-sans); fill: var(--stone-text); }
+
+  /* 3D pin (Aceternity idea): perspective rings pulse under a floating card. Transform/opacity only. */
+  .pin { position: absolute; width: 0; height: 0; perspective: 900px; }
+  .pin-card { position: absolute; left: 0; bottom: 92px; translate: -50% 0; white-space: nowrap; background: var(--ink); color: var(--ivory);
+    padding: 12px 18px; border-radius: 3px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 18px 40px rgb(31 26 16 / .22); }
+  .pin-title { font-family: var(--font-serif); font-size: 20px; line-height: 1.1; }
+  .pin-sub { font-size: 12px; color: var(--stone); letter-spacing: .03em; }
+  .pin-stem { position: absolute; left: -0.5px; bottom: 0; width: 1px; height: 92px; background: linear-gradient(var(--ink), var(--teak)); }
+  .pin-base { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(68deg); }
+  .pin-base span { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 1px solid var(--teak);
+    opacity: 0; transform: scale(.2); animation: ring 4.2s cubic-bezier(.22,1,.36,1) infinite; }
+  .pin-base span:nth-child(2) { animation-delay: 1.4s; }
+  .pin-base span:nth-child(3) { animation-delay: 2.8s; }
+  @keyframes ring { 0% { opacity: 0; transform: scale(.2); } 15% { opacity: .9; } 100% { opacity: 0; transform: scale(1.4); } }
+  @media (prefers-reduced-motion: reduce) { .pin-base span { animation: none; opacity: .5; transform: scale(.7); } }
+  @media (max-width: 900px) {
+    .loc-grid { grid-template-columns: 1fr; }
+    .loc-map { order: -1; margin-inline: calc(var(--pad) * -0.5); }
+    .pin-card { bottom: 70px; padding: 9px 13px; }
+    .pin-title { font-size: 16px; }
+    .pin-stem { height: 70px; }
+    .m-place, .m-min, .m-road, .m-note { display: none; }
+    .m-water { font-size: 34px; }
+  }
+</style>

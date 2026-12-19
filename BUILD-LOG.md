@@ -107,3 +107,34 @@ Contact sheets: `screenshots/round-1.jpg`, `screenshots/round-1-reduced.jpg`.
 
 JS gz: hero bundle 54 KB; React client 68 KB + Villas/Inside chunks (loaded on visible).
 Contact sheets: `screenshots/round-2.jpg`, `screenshots/round-2-states.jpg`.
+
+---
+
+## Round 3 — Golden Hour, Amenities, Location (Dec 19, 2026)
+
+**What changed**
+- `scripts/ridge.mjs` → `src/data/ridge.json`: the sky/hill boundary of image 12, measured column by column (8 px steps, 4-row confirmation below 86 % of the column's sky brightness, median-of-5 smoothing). Checked as a red overlay: follows the hills; the faint far-right hills sit slightly above it.
+- **Night stand-in** — `scripts/night-standin.mjs` → `public/img/aerial-night-standin.webp` (1920×1080, 78 KB): blue-hour grade (recomb + exposure down + gamma), deep-blue → dusk gradient sky above the measured ridge with a blurred amber band along it, faint sky tint on the lake (feathered), 95 warm 2700 K window glows (ellipse wash + two small lit panes, placed on the brightest roof cells below the lake, spaced ≥ 46 px, smaller further away) and 5 turquoise pool glows (cells where G and B beat R). **STAND-IN — see Open issues.** Swap: `node scripts/night-standin.mjs --from ../17-aerial-community-night.png` rewrites the same file; the path lives in `src/data/golden.ts` only.
+- **Golden Hour** (`GoldenHour.astro`, vanilla — Casa Sol needs no React): page scroll instead of its inner scroller, sticky stage, plate aligned to the **top** (the sky band is only ~10 % of the image, so it must never be cropped), sun clipped by a static SVG clip path built from our ridge, sets behind the middle hill (`SUN_X 0.45`), clock 5:00 PM → 8:30 PM (Late afternoon / Golden hour / Sunset / Blue hour / Nightfall), slider, "Watch the sunset" / "Back to 5 PM" (Lenis scroll), horizontal drag, phone pans toward the sunset. Kept its reduced-motion (`scrub: true`) and keyboard handling (native range input). Removed Casa Sol's AM/morning reversal (confusing for a single evening).
+- **Amenities** (`Amenities.astro`): Sticky Scroll Reveal as vanilla ScrollTrigger — 4 text blocks on olive, a sticky hairline-framed picture that crossfades (opacity) to the active one. Phone: picture inline above each block, no sticky.
+- **Location** (`Location.astro`): schematic SVG map (ORR, Osman Sagar, Himayat Sagar, Musi, 5 destinations with routes from Aranya), 3D pin (perspective rings pulsing under a floating card), drive-time list marked *approx., demo*, top-down aerial (13) at 7 % behind.
+
+**Problems + fixes**
+- Night v1 was far too dark and had a row of false "lights" along the lake (bright water counted as roofs); lights looked like rooftop dots; no pools found. Fixes: brighter grade, lake band excluded by region, glows moved below the roof edge with window panes, pool test changed to "G − R > 10 and B − R > 8" (pools are dark teal, not bright).
+- Hard horizontal edge where the lake tint started → feathered gradient.
+- The sun was hidden under the title and the top shade → title moved to the bottom-left above the clock, top shade lightened, sun moved to x 0.45 so it's also inside the phone crop. On phone the place label collided with the sun → hidden on phone.
+- Map labels were ~6 px on phone → phone shows only dots, lakes and the pin (the list below has the names and times).
+
+**Decisions**
+- Casa Sol's `mix-blend-mode: soft-light` gold layer → a plain warm gradient wash (blend modes over a full-screen fading layer are expensive on the HD 530). Night plate and gold use `will-change: opacity` (continuously faded big layers — FORGE lesson).
+- Sticky Scroll Reveal, 3D Pin and Casa Sol ported to vanilla/CSS (no state needed) — keeps React to Villas + Inside.
+
+**Numbers** (p95 / max ms, headless real GPU)
+| | desktop | phone |
+|---|---|---|
+| hero scrub | 8.2 / 14.6 | 2.9 / 4.9 |
+| golden hour | 7.4 / 10 | 4.6 / 14.7 |
+| amenities | 4.6 / 7.2 | 2.0 / 3.2 |
+| location | 2.8 / 3.8 | 1.4 / 1.9 |
+
+Contact sheets: `screenshots/round-3.jpg`, `screenshots/round-3-states.jpg`, `screenshots/round-3b-states.jpg` (after fixes).
