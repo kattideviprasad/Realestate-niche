@@ -1,5 +1,12 @@
 ---
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
 ---
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Aranya Estates</title></head>
-<body><main class="wrap"><h1 class="hl"><i>Arrive</i><span class="cap">at Aranya</span></h1></main></body></html>
+<Base>
+  <Hero />
+  <main id="main">
+    <section style="min-height:100svh;background:var(--olive-deep);color:var(--ivory)" class="wrap">
+      <p class="serif" style="font-size:40px;padding-top:20svh;max-width:20ch">Between the lake and the city…</p>
+    </section>
+  </main>
+</Base>

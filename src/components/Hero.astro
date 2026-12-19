@@ -1,0 +1,185 @@
+---
+// Hero — "The Arrival". Markup + styles; behaviour in src/scripts/hero.ts.
+const duo = (t: string) => `<span class="duo"><span class="duo-ink">${t}</span><span class="duo-light" aria-hidden="true">${t}</span></span>`;
+---
+<section id="hero" class="hero" aria-label="The Arrival: a walk from the gate to the living room">
+  <div class="hero-stage">
+    <div class="hero-film">
+      <picture>
+        <source media="(max-width: 767px), (max-aspect-ratio: 4/5)" srcset="/seq/poster-m.webp" width="405" height="720" />
+        <img class="hero-poster" src="/seq/poster-d.webp" width="1280" height="720" fetchpriority="high" decoding="sync"
+          alt="Open teak gates on a sandstone path with a still-water channel, leading to an ivory villa at golden hour" />
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="hero-stills" aria-hidden="true"></div>
+    </div>
+    <div class="hero-exposure" aria-hidden="true"></div>
+    <div class="hero-topscrim" aria-hidden="true"></div>
+    <div class="hero-handover" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+
+    <svg class="hero-arch" aria-hidden="true" preserveAspectRatio="none">
+      <path class="arch-fill" fill-rule="evenodd" d="" />
+      <path class="arch-line" d="" />
+    </svg>
+
+    <header class="hero-head" data-chrome>
+      <a href="#top" class="brand" aria-label="Aranya Estates, home">
+        <span class="duo">
+          <span class="duo-ink"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M2 25V11a8 8 0 0 1 16 0v14M6 25V12a4 4 0 0 1 8 0v13" /></svg>Aranya Estates</span>
+          <span class="duo-light" aria-hidden="true"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M2 25V11a8 8 0 0 1 16 0v14M6 25V12a4 4 0 0 1 8 0v13" /></svg>Aranya Estates</span>
+        </span>
+      </a>
+      <a href="#visit" class="head-cta"><Fragment set:html={duo("Book a site visit")} /></a>
+    </header>
+
+    <nav class="hero-rail" aria-label="Journey through the hero">
+      <div class="rail-track"><div class="rail-fill"></div></div>
+      <ol>
+        <li class="is-on">Gate</li><li>Garden</li><li>Door</li><li>Home</li>
+      </ol>
+    </nav>
+
+    <h1 class="beat beat-1a hl" data-beat>
+      <span class="ln"><span><i><Fragment set:html={duo("Arrive")} /></i></span></span>
+      <span class="ln ln-cap"><span class="cap"><Fragment set:html={duo("at Aranya")} /></span></span>
+    </h1>
+
+    <p class="beat beat-2 hl" data-beat>
+      <span class="ln"><span class="cap">Forty villas.</span></span>
+      <span class="ln"><span><i>Twelve acres of quiet.</i></span></span>
+    </p>
+
+    <p class="beat beat-3 hl" data-beat>
+      <span class="ln"><span class="cap">Every door</span></span>
+      <span class="ln"><span><i>opens to light</i></span></span>
+    </p>
+
+    <div class="beat beat-4" data-beat>
+      <p class="hl">
+        <span class="ln"><span><i>Your home</i></span></span>
+        <span class="ln"><span class="cap">at Gandipet</span></span>
+      </p>
+      <span class="ln ln-cta"><span><a class="cta" href="#visit" data-magnetic>Book a site visit</a></span></span>
+    </div>
+
+    <div class="hero-cue" aria-hidden="true"><span>Scroll to walk in</span><i></i></div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/hero.ts";
+</script>
+
+<style is:global>
+  .hero { position: relative; height: 700svh; background: var(--olive-deep); }
+  .hero-stage {
+    position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; color: var(--ivory);
+    --fw: max(100vw, 177.78svh); --fh: max(100svh, 56.25vw);
+  }
+  .hero-film { position: absolute; inset: 0; transform-origin: 50% 45%; will-change: transform; }
+  .hero-film img, .hero-film canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-film canvas { opacity: 0; }
+  .hero-exposure { position: absolute; inset: 0; background: #0c0b09; opacity: 0.24; will-change: opacity; pointer-events: none; }
+  .hero-topscrim { position: absolute; inset: 0 0 auto; height: 22svh; opacity: 0.02; pointer-events: none;
+    background: linear-gradient(#0c0b0999, #0c0b0938 55%, #0c0b0900); }
+  .hero-handover { position: absolute; inset: auto 0 0; height: 42%; opacity: 0.01; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(31 32 18 / 0) 0%, rgb(31 32 18 / .08) 22%, rgb(31 32 18 / .35) 48%, rgb(31 32 18 / .78) 76%, var(--olive-deep) 100%); }
+  .hero-handover::after { content: ""; position: absolute; inset: auto 0 -1px; height: 5px; background: var(--olive-deep); }
+  .hero-grain { position: absolute; inset: 0; opacity: 0.55; pointer-events: none; }
+
+  .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+  .arch-fill { fill: var(--ivory); }
+  .arch-line { fill: none; stroke: var(--brass); stroke-width: 1; opacity: .8; }
+
+  .duo { display: inline-grid; }
+  .duo > * { grid-area: 1 / 1; }
+  .duo-ink { color: var(--ink); }
+  .duo-light { color: var(--ivory); opacity: 0; }
+
+  .hero-head { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: clamp(18px, 3.2svh, 34px) var(--pad); opacity: 0; }
+  .hero-head a { text-decoration: none; }
+  .brand { font-family: var(--font-serif); font-size: 21px; letter-spacing: .02em; }
+  .brand .duo > span { display: inline-flex; align-items: center; gap: 10px; }
+  .brand svg { width: 17px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+  .head-cta { font-size: 14px; letter-spacing: .04em; padding-bottom: 3px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 18% 1px no-repeat; transition: background-size .9s var(--ease-calm); }
+  .head-cta:hover, .head-cta:focus-visible { background-size: 100% 1px; }
+
+  /* type set in the film's coordinates (Stone House technique) */
+  .beat { position: absolute; z-index: 4; margin: 0; pointer-events: none; text-shadow: 0 1px 24px rgb(12 11 9 / .28); }
+  .beat.hl, .beat .hl { font-size: clamp(54px, 7.2vw, 124px); margin: 0; }
+  .beat .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .beat .ln > span { display: block; transform: translate3d(0, 108%, 0); }
+  .beat .cap { padding-top: .25em; }
+  .beat.is-live { pointer-events: auto; }
+  .beat-1a { left: clamp(var(--pad), calc((100vw - var(--fw)) / 2 + .05 * var(--fw)), 40vw);
+    top: max(96px, calc((100svh - var(--fh)) / 2 + .3 * var(--fh))); text-shadow: none; }
+  .beat-1a .duo-light { text-shadow: 0 1px 28px rgb(12 11 9 / .45), 0 0 2px rgb(12 11 9 / .25); }
+  .hero-head .duo-light { text-shadow: 0 1px 12px rgb(12 11 9 / .45); }
+  .beat-1a .ln-cap { margin-top: .1em; }
+  .beat-1a .ln-cap .cap { font-size: .5em; letter-spacing: .2em; }
+  .beat-2, .beat-4 { left: clamp(var(--pad), calc((100vw - var(--fw)) / 2 + .06 * var(--fw)), 40vw);
+    bottom: max(40px, calc((100svh - var(--fh)) / 2 + .1 * var(--fh))); }
+  .beat-3 { right: clamp(var(--pad), calc((100vw - var(--fw)) / 2 + .05 * var(--fw)), 40vw); text-align: right;
+    bottom: max(40px, calc((100svh - var(--fh)) / 2 + .1 * var(--fh))); }
+  .beat-4 { bottom: max(56px, calc((100svh - var(--fh)) / 2 + .14 * var(--fh))); }
+  .ln-cta { margin-top: 28px; padding: 8px; margin-left: -8px; }
+  .cta { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; text-shadow: none;
+    font-size: 15px; letter-spacing: .06em; color: var(--ink); background: var(--ivory);
+    padding: 17px 28px; border-radius: 999px; transition: background-color .9s var(--ease-calm), color .9s var(--ease-calm); }
+  .cta:hover, .cta:focus-visible { background: var(--teak); color: var(--ivory); }
+
+  .hero-rail { position: absolute; z-index: 4; right: var(--pad); top: 50%; translate: 0 -50%; display: flex; flex-direction: row-reverse; gap: 16px; opacity: 0; text-align: right;
+    font-size: 13px; letter-spacing: .06em; text-shadow: 0 1px 10px rgb(12 11 9 / .4); }
+  .hero-rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; height: 180px; }
+  .hero-rail li { opacity: .55; transition: opacity .9s var(--ease-calm); line-height: 1; position: relative; }
+  .hero-rail li.is-on { opacity: 1; }
+  .hero-rail li.is-on::before { content: ""; position: absolute; right: -20.5px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+    border-radius: 50%; background: var(--teak); box-shadow: 0 0 0 2px rgb(243 236 224 / .9); }
+  .rail-track { position: relative; width: 1px; height: 180px; background: rgb(243 236 224 / .3); }
+  .rail-fill { position: absolute; inset: 0; background: var(--ivory); transform-origin: top; transform: scaleY(0); }
+
+  .hero-cue { position: absolute; z-index: 4; left: 50%; bottom: 26px; translate: -50% 0; display: flex; flex-direction: column;
+    align-items: center; gap: 10px; font-size: 12px; letter-spacing: .08em; color: var(--ink); opacity: 0; }
+  .hero-cue i { width: 1px; height: 38px; background: currentColor; transform-origin: top; animation: cue 2.6s cubic-bezier(.65,0,.35,1) infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* phone: lines set low over a darker frame, beat 1 on the light facade at the top */
+  @media (max-width: 767px), (max-aspect-ratio: 4/5) {
+    .hero { height: 560svh; }
+    .hero-stage { --fw: max(100vw, 56.25svh); --fh: max(100svh, 177.78vw); }
+    .beat.hl, .beat .hl { font-size: clamp(46px, 14vw, 72px); }
+    .beat-1a { left: var(--pad); right: var(--pad); top: 9svh; text-align: center; }
+    .beat-1a.hl { font-size: clamp(40px, 12vw, 60px); }
+    .beat-2, .beat-3, .beat-4 { left: var(--pad); right: var(--pad); text-align: left; bottom: 12svh; }
+    .beat-4 { bottom: 10svh; }
+    .hero-handover { height: 58%; }
+    .hero-rail { right: 14px; gap: 0; }
+    .hero-rail ol { display: none; }
+    .rail-track { height: 120px; }
+    .brand { font-size: 18px; }
+    .head-cta { font-size: 13px; }
+    .hero-cue { bottom: 18px; }
+  }
+
+  /* reduced motion */
+  .hero.is-reduced { height: 400svh; }
+  .hero-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-still.is-on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero { height: 400svh; }
+    .hero-cue i { animation: none; }
+    .hero-arch, .hero-film canvas { display: none; }
+    .hero .beat { opacity: 0; transition: opacity 1s ease; }
+    .hero .beat.is-shown, .hero .beat-1a { opacity: 1; pointer-events: auto; }
+    .hero.is-reduced .beat-1a:not(.is-shown) { opacity: 0; }
+    .hero .beat .ln > span { transform: none; }
+    .hero .duo-ink { opacity: 0; }
+    .hero .duo-light { opacity: 1; }
+    .hero-head, .hero-rail { opacity: 1; }
+    .hero-exposure { opacity: .22; }
+    .hero-handover { opacity: .5; }
+  }
+</style>

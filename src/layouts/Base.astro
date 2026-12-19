@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+interface Props { title?: string; description?: string }
+const {
+  title = "Aranya Estates — Forty villas at Gandipet, Hyderabad",
+  description = "A gated community of forty villas on twelve acres near Gandipet lake, Hyderabad. A fictional demo project.",
+} = Astro.props;
+const og = new URL("/og.jpg", Astro.site).toString();
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1F2012" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/seq/poster-d.webp" media="(min-width: 768px) and (min-aspect-ratio: 4/5)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/seq/poster-m.webp" media="(max-width: 767px), (max-aspect-ratio: 4/5)" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/boska-300i.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/boska-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/switzer-400.woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
+<style is:global>
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--ivory); color: var(--ink); padding: 10px 16px; border-radius: 4px; }
+  .skip:focus { top: 12px; }
+</style>

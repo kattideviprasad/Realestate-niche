@@ -37,3 +37,44 @@
 - Push: `git ls-remote` says **repository not found** (repo not created yet and/or not signed in). Will not push (as instructed); steps logged at the end.
 
 **Numbers:** placeholder page builds in 1.6 s.
+
+---
+
+## Round 1 — hero, desktop and phone (Dec 19, 2026)
+
+**What changed**
+- `scripts/make-frames.mjs`: ffmpeg crops the top-left **1216×684** of both Flow clips (removes the Veo mark), joins A + B (B's first 2 frames dropped) → 382 frames in `raw-frames/all/`; sharp samples **144 desktop frames 1280×720 WebP q72** and **72 phone frames 405×720 WebP q70** (centre 9:16 crop 385×684), plus `poster-d.webp` / `poster-m.webp`.
+  - Seam A→B checked on a tile of frames 190/191/192: invisible.
+  - Checked by eye: desktop frame 143 and phone frames 0/35/50/71 — no Veo mark, path + door centred.
+- `src/components/Hero.astro` + `src/scripts/hero.ts` + `src/data/hero.ts` + `src/scripts/curve.ts` + `src/scripts/smooth.ts` (Lenis on `gsap.ticker`).
+  - Canvas sequence player: `<img>` frames (no ImageBitmap), pass 1 = frames 0–10 + every 8th (every 4th on phone), pass 2 = the rest, 6 at a time with `img.decode()`; nearest loaded frame; redraw only on index change; DPR cap 1.5.
+  - Arch: ivory SVG panel with an arch-shaped hole (even-odd path) + 1 px brass inner line, **scaled** about the arch centre to open (no clip-path). Hidden (`visibility`) once fully open.
+  - Intro (first 5 s): poster painted at once → 0.3 s arch + header fade in (arch settles from 1.22× to 1×) → 0.8 s "*Arrive* / AT ARANYA" rise out of masks → 1.2 s auto push-in frames 0→10 (once pass 1 is in) → scroll cue breathes.
+  - Monotone-cubic scroll→frame curve from the timing table; 4 beats in film coordinates (`--fw/--fh`), rise in from masks, fade out 1.5× slower; exposure ramps; hold + 2.5 % push-in + handover to `--olive-deep`; grain tile drawn once; journey rail (Gate · Garden · Door · Home) with a teak dot.
+  - Ink ↔ ivory **duplicate copies** crossfaded with opacity (header + "Arrive" sit on the ivory panel first, then on the film) instead of animating `color`.
+  - Phone (≤767 px or portrait ≤ 4:5): 72-frame set, 560svh, beat 1 in the ivory panel above the arch, the other lines set low over a darker frame, rail = thin track on the right edge.
+  - Reduced motion: 4 stills (frames 10/52/75/138) crossfading by zone, no scrubbing, no arch; set in CSS so the first paint is already right.
+  - Magnetic CTA (vanilla, `gsap.quickTo`, max 6 px), `Base.astro` layout with poster/font preloads, favicon (arch mark).
+- Tests: `tests/run.py` (starts `astro preview` on :4329, runs a command, kills the process tree), `tests/shoot.py` (screens + contact sheet), `tests/perf.py` (LCP on throttled slow 4G + scrub frame cost, headless real GPU with vsync off).
+
+**Problems + fixes**
+- Desktop frames were 11.8 MB at q72 (plan said 6–8). Cause: Veo's film grain. Fix: `median(3)` on the 1216-px source before scaling (no visible change side by side; we add our own grain tile) → **8.67 MB**, still q72.
+- Desktop scrub p95 was **18.3 ms** (47 frames > 16 ms) on the first pass, **7.9 ms** on a second pass. `drawImage` costs ~0.1 ms on the main thread; the cost is the first decode + GPU upload of each frame. Fix: **idle warm-up** — when the scroll hasn't moved for 220 ms, draw one not-yet-drawn frame per 2 ticks at the real size onto an offscreen canvas. First-pass p95 → **8.3 ms**, 0 frames > 16 ms. (Layer experiments: removing grain/overlays changed little; removing the film push-in changed nothing.)
+- The rail sat on top of "Arrive" → moved to the right edge. Phone "Arrive" landed on the photo inside the arch → moved into the ivory panel above it. Beat 1 over the light trees needed more exposure (0.16 → 0.24) and a soft shadow on the ivory copy only.
+
+**Decisions**
+- Intro push-in vs the curve: frame = `max(curve(p), introFrame)`, so after the intro the first ~10 % of scroll opens the arch over frame 10 and the scrub continues from there (no jump back to frame 0).
+- No 9:16 crop can hold both sofas of the living room (they sit near both edges); centre crop keeps door, table and glass wall. Same x for both clips.
+- Large layers whose opacity is scroll-driven never reach exactly 0 (exposure ≥ 0.02, handover ≥ 0.01, top scrim ≥ 0.02) — the HD 530 raster-spike lesson from Mukta.
+
+**Numbers** (production preview, this PC)
+| | desktop 1440×900 | phone 390×844 |
+|---|---|---|
+| poster / LCP on slow 4G (1.6 Mbps, 150 ms RTT) | **1.44 s** | **0.66 s** |
+| pass 1 loaded (local) | 1.46 s | 0.16 s |
+| all frames loaded (local) | 3.5 s | 0.5 s |
+| hero scrub p95 / p99 / frames > 16 ms | **8.3 ms** / – / 0 | **5.2 ms** / 6.4 ms / 0 |
+| frames | 144 × 1280×720, **8.67 MB** | 72 × 405×720, **1.11 MB** |
+| hero JS (gsap + ScrollTrigger + lenis + hero) | **54.1 KB gz** | same |
+
+Contact sheets: `screenshots/round-1.jpg`, `screenshots/round-1-reduced.jpg`.
