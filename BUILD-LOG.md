@@ -78,3 +78,32 @@
 | hero JS (gsap + ScrollTrigger + lenis + hero) | **54.1 KB gz** | same |
 
 Contact sheets: `screenshots/round-1.jpg`, `screenshots/round-1-reduced.jpg`.
+
+---
+
+## Round 2 — Manifesto, Villas, Inside (Dec 19, 2026)
+
+**What changed**
+- **Manifesto** (`Manifesto.astro`): Text Generate Effect ported to **vanilla GSAP** (no React needed): words 0.16 → 1 opacity, 0.08 s apart, once at 72 % of the viewport. Full sentence also in an `sr-only` span. Brass-handle detail (14) in a hairline frame + 4 facts (40 villas, 12 acres, 1,100 trees *demo*, 900 m to the lake *demo*). Sits on `--olive-deep`, continuing the hero handover.
+- **Villas** (`Villas.tsx` island, `client:visible`, + `VillasSection.astro`): Apple Cards Carousel restyled — 3 landscape collection cards (N°, name, one line, "See the plan"), snap row + prev/next buttons. Card → modal (scrim, no backdrop blur) with photo, story, spec grid (all marked demo), CTA to the site-visit form, and an **SVG floor plan drawn in code** (`src/data/villas.ts`: rooms, open/water/core kinds, trees, scale bar, north arrow) inside a **Lens** (transform-only: a circle holding a 2.2× copy, no clip-path). Esc closes, focus is trapped and returned to the card, Lenis stops while open.
+- **Inside** (`Inside.tsx` island + `InsideSection.astro`): Stone House "Residence" stage — section `100svh + 3×85svh`, sticky 7fr/4fr stage, images 04–07 rise over one another (inner −68 % → 0, scale 1.1 → 1, the one below steps up 14 % and darkens to 0.55), scroll followed on a spring (170/32/0.4), index names at 22 % with the active one full ivory, one description cell that swaps without changing height, CTA whose words roll up on hover. Phone: frame on top, only the active name + description below. Reduced motion: 2-column list of stills.
+- `tests/states.py`: scroll to a fraction of a section, open the villa modal + hover the lens.
+
+**Problems + fixes**
+- "Living · double height" overflowed its room on the plan → labels can wrap (`\n` → tspans, second line smaller).
+
+**Decisions**
+- Aceternity components that need no state (Text Generate Effect, Magnetic Button) are vanilla GSAP; React + Motion only for Villas and Inside (plan: islands below the hero, `client:visible`). Keeps the hero JS at 54 KB gz; React (68 KB gz) loads only when the villas come into view.
+- Card images are landscape 4:3 (the villa renders are 4:3) instead of Apple's tall cards, so nothing important is cropped.
+- No fade-up entrances on every section: motion only where the visitor acts (modal, lens, carousel) or where it carries meaning (manifesto fill, Inside stage).
+
+**Numbers** (production preview, headless real GPU, vsync off)
+| p95 / max ms | desktop | phone |
+|---|---|---|
+| hero scrub | 8.8 / 20 (1 frame > 16) | 2.6 / 4.6 |
+| manifesto | 6.8 / 53 (3 > 16, as the villas island hydrates) | 2.6 / 18 |
+| villas | 4.7 / 10.5 | 2.9 / 87 (1 frame: hydration) |
+| inside | 5.5 / 9.3 | 2.4 / 6.8 |
+
+JS gz: hero bundle 54 KB; React client 68 KB + Villas/Inside chunks (loaded on visible).
+Contact sheets: `screenshots/round-2.jpg`, `screenshots/round-2-states.jpg`.

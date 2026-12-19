@@ -1,0 +1,76 @@
+---
+// Manifesto — Text Generate Effect (Aceternity) ported to vanilla GSAP: words fade 0.16 → 1, 0.08 s apart,
+// opacity only. Continues from the hero's handover on --olive-deep.
+import { img } from "../data/images";
+const text =
+  "Between the lake and the city, forty homes were drawn around trees that were already here — so every room opens to shade, water and the long gold light of the Deccan evening.";
+const words = text.split(" ");
+const brass = img("detail-brass");
+---
+<section id="manifesto" class="manifesto" aria-label="Manifesto">
+  <div class="mf-inner wrap">
+    <p class="mf-text" data-words>
+      <span class="sr-only">{text}</span>
+      <span aria-hidden="true">{words.map((w) => <span class="w">{w} </span>)}</span>
+    </p>
+    <figure class="mf-figure">
+      <div class="mf-pic" style={`background-image:url(${brass.blur})`}>
+        <img src={brass.m.src} width={brass.m.w} height={brass.m.h} alt={brass.alt} loading="lazy" decoding="async" />
+      </div>
+      <figcaption>Brass on teak, cast in Jaipur.<br />Every handle at Aranya is the same one.</figcaption>
+    </figure>
+    <dl class="mf-facts">
+      <div><dt>Villas</dt><dd>40</dd></div>
+      <div><dt>Acres</dt><dd>12</dd></div>
+      <div><dt>Trees kept</dt><dd>1,100 <span class="demo">demo</span></dd></div>
+      <div><dt>To Gandipet lake</dt><dd>900 m <span class="demo">demo</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from "../scripts/smooth";
+  const words = document.querySelectorAll<HTMLElement>("#manifesto .w");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) gsap.set(words, { opacity: 1 });
+  else {
+    ScrollTrigger.create({
+      trigger: "#manifesto .mf-text",
+      start: "top 72%",
+      once: true,
+      onEnter: () => gsap.to(words, { opacity: 1, duration: 0.9, ease: "power2.out", stagger: 0.08 }),
+    });
+    gsap.from("#manifesto .mf-figure, #manifesto .mf-facts > div", {
+      opacity: 0, y: 24, duration: 1.2, ease: "power3.out", stagger: 0.12,
+      scrollTrigger: { trigger: "#manifesto .mf-facts", start: "top 88%", once: true },
+    });
+  }
+</script>
+
+<style>
+  .manifesto { background: var(--olive-deep); color: var(--ivory); padding-block: clamp(96px, 18svh, 200px) clamp(96px, 16svh, 180px); margin-top: -1px; }
+  .mf-inner { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: clamp(32px, 6vw, 110px); align-items: end; }
+  .mf-text { grid-column: 1; margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: clamp(32px, 4.1vw, 66px);
+    line-height: 1.12; letter-spacing: -0.012em; max-width: 21ch; text-wrap: pretty; }
+  .w { opacity: 0.16; }
+  .mf-figure { grid-column: 2; margin: 0; }
+  .mf-pic { aspect-ratio: 4 / 5; overflow: hidden; background-size: cover; outline: 1px solid var(--hair-dark); outline-offset: 6px; }
+  .mf-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .mf-figure figcaption { margin-top: 20px; font-size: 14px; line-height: 1.5; color: var(--stone); }
+  .mf-facts { grid-column: 1 / -1; margin: clamp(56px, 10svh, 120px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--hair-dark); }
+  .mf-facts > div { padding: 22px 20px 0 0; border-right: 1px solid var(--hair-dark); }
+  .mf-facts > div + div { padding-left: 20px; }
+  .mf-facts > div:last-child { border-right: 0; }
+  .mf-facts dt { font-size: 13px; letter-spacing: .04em; color: var(--stone); }
+  .mf-facts dd { margin: 6px 0 0; font-family: var(--font-serif); font-size: clamp(34px, 3.6vw, 56px); line-height: 1; }
+  .mf-facts .demo { font-family: var(--font-sans); font-size: 10px; color: var(--stone); vertical-align: .9em; }
+  @media (max-width: 767px) {
+    .mf-inner { grid-template-columns: 1fr; }
+    .mf-figure { grid-column: 1; width: 62%; justify-self: end; }
+    .mf-facts { grid-template-columns: 1fr 1fr; }
+    .mf-facts > div { padding: 18px 12px 18px 0; border-bottom: 1px solid var(--hair-dark); }
+    .mf-facts > div:nth-child(2n) { border-right: 0; }
+    .mf-facts > div:nth-child(2n+1) { padding-left: 0; }
+  }
+</style>

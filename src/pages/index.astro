@@ -1,12 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import Manifesto from "../components/Manifesto.astro";
+import VillasSection from "../components/VillasSection.astro";
+import InsideSection from "../components/InsideSection.astro";
 ---
 <Base>
   <Hero />
   <main id="main">
-    <section style="min-height:100svh;background:var(--olive-deep);color:var(--ivory)" class="wrap">
-      <p class="serif" style="font-size:40px;padding-top:20svh;max-width:20ch">Between the lake and the city…</p>
-    </section>
+    <Manifesto />
+    <VillasSection />
+    <InsideSection />
+    <section id="next" style="min-height:60svh;background:var(--ivory)"></section>
   </main>
 </Base>
