@@ -4,7 +4,11 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { VILLAS, type Villa } from "../data/villas";
-import { img } from "../data/images";
+import type { Img } from "../data/images";
+
+// Only the images this island needs come in as props (keeps the other blur placeholders out of the JS).
+let IMGS: Record<string, Img> = {};
+const img = (k: string) => IMGS[k];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -165,7 +169,8 @@ function Modal({ v, onClose }: { v: Villa; onClose: () => void }) {
 }
 
 /* ---------- carousel ---------- */
-export default function Villas() {
+export default function Villas({ images }: { images: Record<string, Img> }) {
+  IMGS = images;
   const [open, setOpen] = useState<Villa | null>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const row = useRef<HTMLDivElement>(null);

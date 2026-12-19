@@ -1,0 +1,50 @@
+---
+const year = 2026;
+---
+<footer id="footer" class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-mark">Aranya Estates<span>Gandipet</span></p>
+      <nav class="foot-nav" aria-label="Sections">
+        <a href="#villas">The villas</a>
+        <a href="#inside">Inside</a>
+        <a href="#golden">Golden hour</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+        <a href="#visit">Book a site visit</a>
+      </nav>
+      <address class="foot-addr">
+        Aranya Estates, Gandipet Road<br />Near Osman Sagar, Hyderabad 500075<br />
+        <span class="demo">demo</span> visits@aranya.example
+      </address>
+    </div>
+    <div class="foot-bottom">
+      <p>RERA No. P02400099999 <span class="demo">demo</span> &nbsp;Aranya Estates is a fictional project made for a design demo. Prices, sizes, RERA number and drive times are invented.</p>
+      <p>Hero film and photographs are AI-generated. Built with ideas from Stone House (Systra Tools), Casa Sol (Automate Flows) and Aceternity UI, all MIT. © {year}</p>
+    </div>
+    <p class="foot-hallmark" aria-hidden="true">Quiet<br />by design</p>
+  </div>
+</footer>
+
+<style>
+  .foot { position: relative; background: var(--olive-deep); color: var(--stone); padding-block: clamp(80px, 14svh, 160px) 40px; overflow: hidden; }
+  .foot-top { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 40px; align-items: start; padding-bottom: clamp(56px, 10svh, 120px); border-bottom: 1px solid var(--hair-dark); }
+  .foot-mark { margin: 0; font-family: var(--font-serif); font-size: clamp(44px, 6.4vw, 108px); line-height: .92; color: var(--ivory); text-transform: uppercase; letter-spacing: .04em; }
+  .foot-mark span { display: block; font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 300; color: var(--stone); }
+  .foot-nav { display: grid; gap: 10px; font-size: 15px; }
+  .foot-nav a { color: var(--ivory); text-decoration: none; justify-self: start; padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .9s var(--ease-calm); }
+  .foot-nav a:hover, .foot-nav a:focus-visible { background-size: 100% 1px; }
+  .foot-addr { font-style: normal; font-size: 15px; line-height: 1.7; }
+  .foot-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 28px; font-size: 13px; line-height: 1.6; }
+  .foot-bottom p { margin: 0; max-width: 60ch; }
+  .foot .demo { color: var(--stone); }
+  .foot-hallmark { position: absolute; right: var(--pad); top: clamp(40px, 6svh, 70px); margin: 0; text-align: right; font-size: 11px; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--brass); line-height: 1.6; border: 1px solid currentColor; padding: 8px 12px; }
+  @media (max-width: 860px) {
+    .foot-top { grid-template-columns: 1fr 1fr; }
+    .foot-mark { grid-column: 1 / -1; }
+    .foot-bottom { grid-template-columns: 1fr; gap: 14px; }
+    .foot-hallmark { position: static; display: inline-block; margin-top: 32px; }
+  }
+</style>

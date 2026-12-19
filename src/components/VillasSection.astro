@@ -1,12 +1,15 @@
 ---
 import Villas from "./Villas.tsx";
+import { img } from "../data/images";
+import { VILLAS } from "../data/villas";
+const images = Object.fromEntries(VILLAS.map((v) => [v.img, img(v.img)]));
 ---
-<section id="villas" class="villas" aria-labelledby="villas-h">
+<section id="villas" class="villas textured" aria-labelledby="villas-h">
   <div class="wrap villas-head">
     <h2 id="villas-h" class="hl sec-h"><i>Three houses,</i><span class="cap">one garden</span></h2>
     <p class="sec-lede">Forty homes in three designs, each drawn around the tree it is named after. Open a house to see its plan.</p>
   </div>
-  <Villas client:visible />
+  <Villas client:visible images={images} />
 </section>
 
 <style is:global>
@@ -74,7 +77,7 @@ import Villas from "./Villas.tsx";
   .plan-sub { font-size: 8px; fill: var(--stone-text); }
   .plan-meta text { font-family: var(--font-sans); font-size: 9px; fill: var(--ink); }
   .lens { position: absolute; left: 0; top: 0; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0;
-    border: 1px solid var(--brass); background: var(--ivory); box-shadow: 0 10px 30px rgb(31 26 16 / .18); transition: opacity .5s ease; will-change: transform; }
+    border: 1px solid var(--brass); background: var(--ivory); box-shadow: 0 10px 30px rgb(31 26 16 / .18); transition: opacity .8s var(--ease-calm); will-change: transform; }
   .lens-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   @media (max-width: 767px) {
     .vc { flex-basis: 84vw; }

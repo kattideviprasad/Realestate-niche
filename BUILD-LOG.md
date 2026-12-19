@@ -138,3 +138,32 @@ Contact sheets: `screenshots/round-2.jpg`, `screenshots/round-2-states.jpg`.
 | location | 2.8 / 3.8 | 1.4 / 1.9 |
 
 Contact sheets: `screenshots/round-3.jpg`, `screenshots/round-3-states.jpg`, `screenshots/round-3b-states.jpg` (after fixes).
+
+---
+
+## Round 4 — Gallery, Site visit, Footer, polish (Dec 19, 2026)
+
+**What changed**
+- **Gallery** (`Gallery.astro`): Focus Cards as a contact sheet — 3 rows, 14 frames, widths by each image's real aspect ratio, hairline frames, frame numbers + titles; hovering one dims the others to 38 % (`:has()`, opacity only, `hover: hover` devices). Phone: each row swipes sideways with snap.
+- **Site visit** (`Visit.astro`): terrace (16) full-bleed with an exposure gradient; copy on the photo, form on an ivory card (a form needs a surface). Real `<label>`s, `autocomplete`, inline errors with `aria-invalid` + `aria-live`, Indian mobile check, date ≥ today. Stateful Button in vanilla: idle → "Sending" (spinner) → "Request received" + status line. Demo only, nothing is sent or stored (said on the form).
+- **Footer** (`Footer.astro`): olive-deep, "ARANYA ESTATES / *Gandipet*", section links, address, RERA line marked *demo*, fiction + AI-image + MIT credits, "QUIET BY DESIGN" hallmark in the corner.
+- **OG image + icon** (`scripts/og.py`, Playwright with the real fonts): `public/og.jpg` 1200×630 (hero frame 10 + wordmark + "*Arrive* / AT ARANYA"), `public/favicon.png` 180 px (apple-touch-icon), plus the SVG favicon.
+- **Polish:** sandstone (15) as a 5 % texture on the ivory Villas and Gallery panels (9.6 KB greyscale tile, not the 246 KB photo); every transition ≥ 0.8 s; in-page anchor clicks move keyboard focus to the target section; `<noscript>` shows the hero poster + "Arrive"; React islands now get only their 7 images as props (the blur placeholders for all 19 images were being bundled into the Motion chunk: 41 → 36 KB gz, no base64 in any JS).
+
+**Problems + fixes**
+- OG render came out without the photo or fonts (Playwright blocks `file://` from `set_content`) → render from a temp HTML file in `lab/`.
+- The states script's form capture showed the idle button; a direct test showed the submit works ("done" + the status message) — the click in the capture landed during a scroll. Left as is.
+
+**Decisions**
+- No fixed nav or floating CTA after the hero (the research notes call hero clutter / floating bubbles cheap); CTAs live in the hero, the villa modals, Inside and the footer.
+
+**Numbers** (production preview)
+| | desktop | phone |
+|---|---|---|
+| poster / LCP, slow 4G | **1.06 s** | **0.92 s** |
+| hero scrub p95 / max | **9.5 / 13.3 ms** | 3.5 / 33.9 ms (1 frame) |
+| worst other section p95 | golden 7.9 ms | golden 4.0 ms |
+| frames | 8.67 MB (144) | 1.11 MB (72) |
+| JS gz | hero path 54 KB; React client 65 KB + Motion 36 KB + islands 6–7 KB each, loaded on visible | |
+
+Contact sheets: `screenshots/round-4.jpg`, `screenshots/round-4-states.jpg`, `screenshots/round-4-reduced.jpg`.

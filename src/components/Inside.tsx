@@ -2,7 +2,10 @@
 // another in a sticky frame beside a lit index. Scroll is followed on a spring; transforms + opacity only.
 import { useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion, type MotionValue } from "motion/react";
-import { img } from "../data/images";
+import type { Img } from "../data/images";
+
+let IMGS: Record<string, Img> = {};
+const img = (k: string) => IMGS[k];
 
 const ROOMS = [
   { k: "interior-kitchen", name: "The kitchen", text: "Honed Kadappa stone and teak, with a long island that faces the garden, not the wall." },
@@ -46,7 +49,8 @@ function Roll({ text }: { text: string }) {
   );
 }
 
-export default function Inside() {
+export default function Inside({ images }: { images: Record<string, Img> }) {
+  IMGS = images;
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });

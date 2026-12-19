@@ -1,0 +1,63 @@
+---
+// Gallery — Aceternity Focus Cards as a contact sheet: rows of hairline-framed frames; hovering one dims
+// the others (opacity, not blur, for speed). Frame numbers are real here: it is a roll of photographs.
+import { img } from "../data/images";
+const ROWS = [
+  ["seq-gate", "villa-banyan", "interior-courtyard", "aerial-community"],
+  ["amenity-pool", "villa-neem", "detail-brass", "interior-kitchen", "amenity-trail"],
+  ["interior-bedroom", "villa-peepal", "detail-sandstone", "amenity-spa", "seq-living"],
+];
+const TITLES: Record<string, string> = {
+  "seq-gate": "The gate", "villa-banyan": "The Banyan", "interior-courtyard": "Courtyard", "aerial-community": "From above",
+  "amenity-pool": "Lap pool", "villa-neem": "The Neem", "detail-brass": "Brass on teak", "interior-kitchen": "Kitchen", "amenity-trail": "Trail",
+  "interior-bedroom": "Main bedroom", "villa-peepal": "The Peepal", "detail-sandstone": "Sandstone", "amenity-spa": "Spa", "seq-living": "Living room",
+};
+let n = 0;
+---
+<section id="gallery" class="gal textured" aria-labelledby="gal-h">
+  <div class="wrap gal-head">
+    <h2 id="gal-h" class="hl sec-h"><i>Fourteen frames,</i><span class="cap">one evening</span></h2>
+    <p class="sec-lede">Shot at Aranya between five and eight, roughly in the order you would walk it.</p>
+  </div>
+  <div class="wrap gal-sheet" data-focus>
+    {ROWS.map((row) => (
+      <div class="gal-row">
+        {row.map((k) => {
+          const im = img(k);
+          const ratio = im.d.w / im.d.h;
+          n += 1;
+          return (
+            <figure class="gal-card" style={`--r:${ratio.toFixed(3)}`}>
+              <div class="gal-pic" style={`background-image:url(${im.blur})`}>
+                <img src={im.m.src} srcset={`${im.m.src} ${im.m.w}w, ${im.d.src} ${im.d.w}w`} sizes="(max-width: 767px) 60vw, 28vw"
+                  width={im.m.w} height={im.m.h} alt={im.alt} loading="lazy" decoding="async" />
+              </div>
+              <figcaption><span class="gal-n">{String(n).padStart(2, "0")}</span>{TITLES[k]}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .gal { background: var(--ivory); padding-block: clamp(96px, 16svh, 180px); }
+  .gal-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; margin-bottom: clamp(40px, 7svh, 80px); }
+  .gal-sheet { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 40px); }
+  .gal-row { display: flex; gap: clamp(12px, 1.6vw, 24px); }
+  .gal-card { margin: 0; flex: var(--r) 1 0; min-width: 0; transition: opacity 1s var(--ease-calm); }
+  .gal-pic { aspect-ratio: var(--r); overflow: hidden; background-size: cover; outline: 1px solid var(--hair); outline-offset: 5px; }
+  .gal-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-calm); }
+  .gal-card figcaption { margin-top: 14px; font-size: 13px; color: var(--stone-text); display: flex; gap: 10px; }
+  .gal-n { color: var(--brass); font-variant-numeric: tabular-nums; }
+  @media (hover: hover) {
+    .gal-sheet:has(.gal-card:hover) .gal-card:not(:hover) { opacity: .38; }
+    .gal-card:hover .gal-pic img { transform: scale(1.03); }
+  }
+  @media (max-width: 767px) {
+    .gal-row { overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+    .gal-row::-webkit-scrollbar { display: none; }
+    .gal-card { flex: 0 0 calc(var(--r) * 46vw); scroll-snap-align: start; }
+  }
+</style>

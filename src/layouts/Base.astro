@@ -16,6 +16,7 @@ const og = new URL("/og.jpg", Astro.site).toString();
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1F2012" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -26,6 +27,7 @@ const og = new URL("/og.jpg", Astro.site).toString();
     <link rel="preload" as="font" type="font/woff2" href="/fonts/boska-300i.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/boska-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/switzer-400.woff2" crossorigin />
+    <noscript><style>.hero .beat-1a .ln > span { transform: none; } .hero-head { opacity: 1; } .hero { height: 100svh; }</style></noscript>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>

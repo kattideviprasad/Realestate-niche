@@ -49,6 +49,22 @@ with sync_playwright() as p:
                         page.locator(".vm-panel").evaluate("e => e.scrollTo(0, 520)"); page.wait_for_timeout(600)
                     page.screenshot(path=f)
                     page.keyboard.press("Escape"); page.wait_for_timeout(1200)
+                elif st == "visit-submit":
+                    r = page.evaluate("() => document.getElementById('visit').getBoundingClientRect().top + scrollY")
+                    page.evaluate(GO, r + (0 if not mob else 420)); page.wait_for_timeout(1200)
+                    page.locator(".vf-submit").click(); page.wait_for_timeout(500)
+                    page.screenshot(path=f.replace(".png", "-errors.png")); shots.append((f"{name} form errors", f.replace(".png", "-errors.png")))
+                    page.fill("#vf-name", "Meera Rao"); page.fill("#vf-phone", "98480 12345")
+                    page.fill("#vf-date", page.evaluate("() => document.getElementById('vf-date').min"))
+                    page.locator(".vf-submit").click(); page.wait_for_timeout(2700)
+                    page.locator(".vf-submit").scroll_into_view_if_needed(); page.wait_for_timeout(300)
+                    page.screenshot(path=f)
+                elif st == "gallery-hover":
+                    if mob: continue
+                    r = page.evaluate("() => document.getElementById('gallery').getBoundingClientRect().top + scrollY")
+                    page.evaluate(GO, r + 300); page.wait_for_timeout(1500)
+                    page.locator(".gal-card").nth(2).hover(); page.wait_for_timeout(1300)
+                    page.screenshot(path=f)
                 elif st == "full":
                     if mob: continue
                     page.screenshot(path=f, full_page=True)

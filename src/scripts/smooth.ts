@@ -25,6 +25,9 @@ export function getLenis() {
     e.preventDefault();
     lenis.scrollTo(el, { duration: 2.2, easing: (x) => 1 - Math.pow(1 - x, 3) });
     history.replaceState(null, "", id);
+    // move keyboard focus with the scroll (without jumping)
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
   });
   return lenis;
 }

@@ -1,8 +1,10 @@
 ---
 import Inside from "./Inside.tsx";
+import { img } from "../data/images";
+const images = Object.fromEntries(["interior-kitchen", "interior-bedroom", "interior-courtyard", "interior-bath"].map((k) => [k, img(k)]));
 ---
 <section id="inside" class="inside" aria-labelledby="inside-h">
-  <Inside client:visible />
+  <Inside client:visible images={images} />
 </section>
 
 <style is:global>

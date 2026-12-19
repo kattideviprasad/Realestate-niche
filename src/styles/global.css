@@ -58,5 +58,10 @@ a { color: inherit; }
 .hl i { font-style: italic; font-weight: 300; }
 .hl .cap { display: block; font-family: var(--font-serif); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.62em; line-height: 1.05; }
 .wrap { padding-inline: var(--pad); }
+[tabindex="-1"]:focus { outline: none; }
+/* honed sandstone (15) as a quiet texture on ivory panels, ≤ 6 % */
+.textured { position: relative; isolation: isolate; }
+.textured::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  background: url(/img/sandstone-tile.webp) 0 0 / 520px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .demo { font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); border: 1px solid currentColor; padding: 0.05em 0.45em; border-radius: 2px; white-space: nowrap; vertical-align: 0.15em; }
