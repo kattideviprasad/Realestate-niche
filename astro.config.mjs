@@ -3,7 +3,7 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://aranya-estates.vercel.app",
+  site: "https://aranya-estates-alpha.vercel.app",
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
   build: { inlineStylesheets: "auto" },

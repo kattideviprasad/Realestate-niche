@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+screenshots
+tests
+docs
+*.png
+!public/favicon.png

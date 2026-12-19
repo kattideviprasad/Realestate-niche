@@ -1,6 +1,52 @@
 # Aranya Estates — BUILD LOG
 
-(The "READ ME FIRST" summary goes on top when the build is finished.)
+## READ ME FIRST
+
+### 1. What's done
+All rounds 0–5 are built, tested on desktop 1440×900 and phone 390×844, committed locally, and **live**:
+
+**https://aranya-estates-alpha.vercel.app**
+
+Hero (scroll-scrubbed Flow film with arch intro, 4 beats, journey rail, handover) → Manifesto → Villas (carousel, modal, code-drawn floor plans + lens) → Inside (Stone House stage) → Golden Hour (Casa Sol port, 5:00 → 8:30 PM) → Amenities (sticky reveal) → Location (line map + 3D pin) → Gallery (contact sheet, focus on hover) → Site visit (validated demo form, stateful button) → Footer. Reduced-motion and no-JS fallbacks, OG image, favicons. All numbers are invented and marked *demo*.
+
+Key numbers (live): LCP on slow 4G **1.06 s desktop / 1.03 s phone**; hero scrub p95 **8.4 ms desktop / 2.9 ms phone** (target < 10); every other section p95 ≤ 8 ms; hero JS **54 KB gz**; frames **8.7 MB** desktop / **1.1 MB** phone.
+
+### 2. Contact sheets to look at (`site/screenshots/`)
+- `round-5-live.jpg` — the live site, hero at 0–100 % + every section, desktop + phone (**start here**)
+- `round-4.jpg`, `round-4-states.jpg` (gallery hover, form errors/success), `round-4-reduced.jpg` (reduced motion)
+- `round-3b-states.jpg` (golden hour sunset after fixes), `round-2-states.jpg` (villa modal + lens, Inside stage)
+- `round-1.jpg` (hero first pass)
+
+### 3. Open issues / what you need to do
+1. **Real night image.** Golden Hour uses a sharp-made stand-in (`public/img/aerial-night-standin.webp`). Generate `17-aerial-community-night.png` with the Nano Banana prompt in `04-image-map.md`, save it in the niche folder, then in `site/`: `node scripts/night-standin.mjs --from ../17-aerial-community-night.png` → rebuild/redeploy. One file changes; no code. Check its hill line sits on the same pixels as image 12.
+2. **Push to GitHub.** The repo `kattideviprasad/Real-estate-niche` wasn't found (not created yet, or git not signed in; `gh` isn't logged in). Create it empty on GitHub, then in `site/`: `git push -u origin main`. (If asked to sign in: `gh auth login` first.) Optional: connect the repo in Vercel → project `aranya-estates` → Settings → Git, so pushes auto-deploy.
+3. **PageSpeed** on the live link (mobile + desktop): https://pagespeed.web.dev/analysis?url=https%3A%2F%2Faranya-estates-alpha.vercel.app — targets mobile ≥ 85, desktop ≥ 95. Likely first fixes if short: lighter first-frame batch on mobile, fewer font files preloaded.
+4. **Stone House full source** was never pasted, so the port is from `stone-house-NOTES.md` only. Not blocking. If you still have access, paste it into `references/21st/stone-house-scroll-hero.tsx` for a later polish pass (ambient sound, CTA ring).
+5. Nice-to-have: a custom domain in Vercel; the ambient sound bonus for the YouTube demo (not in v1).
+
+### 4. For the build chat (short)
+**Stack:** Astro 7.5 (static, TS) · vanilla TS canvas image sequence for the hero · GSAP 3.15 ScrollTrigger + Lenis 1.3 on `gsap.ticker` · React 19 + Motion 15 islands (`client:visible`) only for Villas and Inside · Tailwind v4 + `tokens.css` · sharp + ffmpeg scripts · Playwright (Python) tests · Vercel.
+
+**Process:** scripts make every asset (`palette.mjs`, `prep-images.mjs`, `make-frames.mjs`, `ridge.mjs`, `night-standin.mjs`, `og.py`); each round = build → `tests/run.py` (preview server up/down) → `shoot.py` contact sheet + `states.py` interactions + `perf.py` (slow-4G LCP, headless real-GPU frame times) → fix → log → commit.
+
+**Problems → fixes**
+- Veo grain made desktop frames 11.8 MB at q72 → `median(3)` before scaling → 8.7 MB, same look (our own grain tile on top).
+- First scrub p95 18 ms (each frame's first decode + GPU upload), second pass 8 ms → **idle warm-up**: while the scroll is still, draw one unseen frame per 2 ticks onto an offscreen canvas at the real size → first-scrub p95 8.3 ms.
+- Ink-on-ivory → ivory-on-film text without animating `color`: two stacked copies crossfaded by opacity.
+- Big scroll-driven layers never reach opacity 0 (raster spikes on the HD 530).
+- Casa Sol's soft-light blend layer → plain warm gradient (blend modes too slow here); plate aligned to the top because the sky is only 10 % of the aerial.
+- Night stand-in: lake read as "lights", roof dots, no pools → region mask, window panes below roof edges, pool test on dark teal.
+- Islands bundled all 19 blur placeholders → pass only the needed images as props.
+
+**Lessons**
+- For canvas image sequences on weak iGPUs, the cost is the first draw of each frame, not `drawImage`: pre-warm in idle time.
+- Measure frame cost headless with the real GPU and vsync off, on a production preview — and measure the *first* pass, not just a warm one.
+- Port 21st/Aceternity ideas to vanilla when they hold no state; keep React for real UI state (modal, spring stage).
+- Use the film's own coordinates for type, and pick text positions from actual frames (dark gate/hedge for ivory, light facade for ink).
+
+---
+
+## Notes from the rounds
 
 ---
 
@@ -167,3 +213,26 @@ Contact sheets: `screenshots/round-3.jpg`, `screenshots/round-3-states.jpg`, `sc
 | JS gz | hero path 54 KB; React client 65 KB + Motion 36 KB + islands 6–7 KB each, loaded on visible | |
 
 Contact sheets: `screenshots/round-4.jpg`, `screenshots/round-4-states.jpg`, `screenshots/round-4-reduced.jpg`.
+
+---
+
+## Round 5 — ship (Dec 19, 2026)
+
+**What changed**
+- Clean `npm run build`: **dist 18 MB** = frames 11 MB (desktop 8.67 + phone 1.11 + posters), images 6.3 MB (desktop + phone copies of 19 images + night plate + tile; each loads only when needed), JS 611 KB raw across all chunks, fonts 232 KB, `index.html` 68 KB (18 KB gz). **Nothing outside `seq/` is over 300 KB.**
+- `vercel.json`: framework astro, long immutable cache on `/seq/*` and `/fonts/*`, 30 days on `/img/*`. `.vercelignore` keeps tests/screenshots/docs/PNGs out of the upload.
+- **Deployed to Vercel (production):** https://aranya-estates-alpha.vercel.app — project `kattideviprasads-projects/aranya-estates`, root = `site`. `astro.config.mjs` `site` set to that domain so `og:image` is absolute and correct; redeployed.
+- Tested the live site on desktop and phone (`screenshots/round-5-live.jpg`): same as local.
+
+**Live numbers** (this PC, headless, real GPU; LCP with Lighthouse-style slow 4G 1.6 Mbps / 150 ms RTT)
+| | desktop | phone |
+|---|---|---|
+| LCP (poster + headline) | **1.06 s** | **1.03 s** |
+| pass 1 frames in | 0.71 s | 0.17 s |
+| all frames in | 3.1 s | 0.48 s |
+| hero scrub p95 / max | **8.4 / 34 ms** (1 frame > 16) | **2.9 / 6.7 ms** |
+
+**Not done (needs Devi)**
+- **GitHub push:** `git ls-remote` → "Repository not found" (checked at round 0 and again now). The repo doesn't exist yet and/or git isn't signed in for it, and `gh` is not logged in. Per instructions I did not create the repo or change any settings. 5 local commits are ready on `main`.
+- **PageSpeed:** needs you — run it on the live link (below).
+- `vercel link` wrote `site/.env.local` (a Vercel OIDC token) and appended `.vercel` / `.env*` to `.gitignore`; both are ignored and **not committed** (checked).
