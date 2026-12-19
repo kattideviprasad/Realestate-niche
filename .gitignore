@@ -1,0 +1,30 @@
+# deps / build
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# heavy / private source material (lives in the niche folder, never in git)
+*.png
+!public/favicon.png
+flow/
+raw-frames/
+*.mp4
+*.mov
+
+# test output
+screenshots/
+lab/
+playwright-report/
+test-results/
+*.webm
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
